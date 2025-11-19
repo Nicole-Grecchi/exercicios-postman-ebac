@@ -1,0 +1,297 @@
+{
+	"info": {
+		"_postman_id": "5711f0ea-3658-4147-8c13-88e6504d9ddd",
+		"name": "ServeRest-Usuarios",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "49861637",
+		"_collection_link": "https://nicolegrecchibraz-3436756.postman.co/workspace/nicole's-Workspace~720d23dd-dc29-48aa-89eb-af872b574ff2/collection/49861637-5711f0ea-3658-4147-8c13-88e6504d9ddd?action=share&source=collection_link&creator=49861637"
+	},
+	"item": [
+		{
+			"name": "usuarios",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code é 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Resposta retorna lista de usuários\", function () {",
+							"    const json = pm.response.json();",
+							"    pm.expect(json).to.have.property(\"usuarios\");",
+							"    pm.expect(json.quantidade).to.be.a(\"number\");",
+							"});",
+							"",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"quantidade\": 1,\n  \"usuarios\": [\n    {\n      \"nome\": \"Fulano da Silva\",\n      \"email\": \"beltrano@qa.com.br\",\n      \"password\": \"teste\",\n      \"administrador\": \"true\",\n      \"_id\": \"0uxuPY0cbmQhpEz1\"\n    }\n  ]\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/usuarios",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"usuarios"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "criar usuario",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code é 201 - Usuário criado\", function () {",
+							"    pm.response.to.have.status(201);",
+							"});",
+							"",
+							"pm.test(\"Response contém ID do usuário\", function () {",
+							"    const json = pm.response.json();",
+							"    pm.expect(json).to.have.property(\"_id\");",
+							"    ",
+							"    // salvar ID para os próximos testes",
+							"    pm.collectionVariables.set(\"idUsuario\", json._id);",
+							"});",
+							"",
+							"",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"nome\": \"Nicole\",\n  \"email\": \"nicole{{$randomInt}}@gmail.com\",\n  \"password\": \"123456\",\n  \"administrador\": \"true\"\n}\n\n\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/usuarios",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"usuarios"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Buscar usuario",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/usuarios/{{idUsuario}}",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"usuarios",
+						"{{idUsuario}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "editar usuario",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code é 200 - Usuário alterado\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Mensagem de sucesso\", function () {",
+							"    const json = pm.response.json();",
+							"    pm.expect(json.message).to.eql(\"Registro alterado com sucesso\");",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"nome\": \"Nicole alterada\",\n  \"email\": \"nicolealterado2314@gmail.com\",\n  \"password\": \"123456\",\n  \"administrador\": \"true\"\n}\n\n\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/usuarios/{{idUsuario}}",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"usuarios",
+						"{{idUsuario}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "usuario existente/cenario positivo",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status 200 - exclusao ok\" , function (){",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"nome\": \"Nicole alterada\",\n  \"email\": \"nicolealterado2314@gmail.com\",\n  \"password\": \"123456\",\n  \"administrador\": \"true\"\n}\n\n\n"
+				},
+				"url": {
+					"raw": "http://localhost:3000/usuarios/{ _idD5tAeHJWuIWcAMb7}}",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"usuarios",
+						"{ _idD5tAeHJWuIWcAMb7}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "usuario nao existente/cenario negativo",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status 200 - usuário nao existe\" , function (){",
+							"pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Menssagem quando nenhum registro e excluido\" , function(){",
+							"  const msg = pm.response.json().message;",
+							"  pm.expect(msg).to.eql(\"Nenhum registro excluído\");",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"message\": \"Nenhum registro excluído\"\n}\n\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/usuarios/00000000000000",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"usuarios",
+						"00000000000000"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "idUsuario",
+			"value": ""
+		}
+	]
+}
